@@ -5267,17 +5267,17 @@ class StockAnalysisPipeline:
                 stock_email_groups = getattr(self.config, 'stock_email_groups', []) or []
                 for channel in channels:
                     if channel == NotificationChannel.DINGTALK:
-+                        channel_success, channel_error = _send_channel_safely(
-+                            channel.value,
-+                            lambda: self.notifier.send_to_dingtalk(report),
-+                        )
-+                        non_wechat_success = channel_success or non_wechat_success
-+                        _record_channel_result(
-+                            channel.value,
-+                            channel_success,
-+                            channel_error,
-+                        )
-+                        continue
+                        channel_success, channel_error = _send_channel_safely(
+                            channel.value,
+                            lambda: self.notifier.send_to_dingtalk(report),
+                        )
+                        non_wechat_success = channel_success or non_wechat_success
+                        _record_channel_result(
+                            channel.value,
+                            channel_success,
+                            channel_error,
+                        )
+                        continue
                     if channel == NotificationChannel.WECHAT:
                         continue
                     if channel == NotificationChannel.FEISHU:
